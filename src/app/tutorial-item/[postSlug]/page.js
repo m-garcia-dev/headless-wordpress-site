@@ -20,8 +20,9 @@ export async function generateStaticParams() {
 
 export default async function Post({ params }) {
 
+    const { postSlug } = await params;
     const pageData = await getSinglePage('tutorials');
-    const postData = await getSinglePost(params.postSlug);
+    const postData = await getSinglePost(postSlug);
 
     return (
         <main className={styles.globalMain}>
@@ -49,7 +50,8 @@ export default async function Post({ params }) {
 
 
 export async function generateMetadata({ params }) {
-    const postData = await getSinglePost(params.postSlug);
+    const { postSlug } = await params;
+    const postData = await getSinglePost(postSlug);
 
     return {
         title: postData.title,

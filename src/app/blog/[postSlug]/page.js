@@ -15,7 +15,8 @@ export async function generateStaticParams() {
 
 export default async function Post({ params }) {
 
-    const postData = await getSinglePost(params.postSlug);
+    const { postSlug } = await params;
+    const postData = await getSinglePost(postSlug);
 
     return (
         <>
